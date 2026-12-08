@@ -98,9 +98,8 @@
   background: none;
   color: var(--marker);
   font-family: var(--font-hand);
-  font-variation-settings: "INFM" 70, "BNCE" 25;
-  font-weight: 500;
-  font-size: 1rem;
+  font-weight: 400;
+  font-size: 1.45rem;
   cursor: pointer;
 }
 

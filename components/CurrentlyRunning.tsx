@@ -30,10 +30,7 @@ export function CurrentlyRunning() {
               <tr key={p.name} className={p.status === "Done" ? styles.done : undefined}>
                 <th scope="row">{p.name}</th>
                 <td>
-                  <span className={styles.status}>
-                    <span className={styles.dot} aria-hidden="true" />
-                    {p.status}
-                  </span>
+                  <span className={styles.status}>{p.status}</span>
                 </td>
                 <td>{p.detail}</td>
               </tr>

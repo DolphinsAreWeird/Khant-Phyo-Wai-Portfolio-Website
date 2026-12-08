@@ -44,7 +44,7 @@ export const facts: Fact[] = [
   { term: "Studying", detail: "AI and Computer Engineering, CMKL University. Graduating May 2027, QPA 3.78" },
   {
     term: "Results",
-    detail: "Won True Alpha 2026 with my intern team. 1st at Beyond Green Hackathon 2025. 2nd at CIIM NEXT GEN CREATORS 2026. 3rd in the AI track at U-Hackathon 2026",
+    detail: "1st at SKY Innovation Spark 2026 with Argus AI. Won True Alpha 2026 with my intern team. 1st at Beyond Green Hackathon 2025. 2nd at CIIM NEXT GEN CREATORS 2026. 3rd in the AI track at U-Hackathon 2026",
   },
   { term: "Languages", detail: "Burmese, English (IELTS 8.0), some Thai and Mandarin" },
 ];
@@ -58,7 +58,7 @@ export const running: Process[] = [
   { name: "Athena", status: "Running", detail: "Research project: one approved source for CMKL's handbooks and chatbot." },
   { name: "LAB404", status: "Running", detail: "Project manager since 2024, across six student projects." },
   { name: "Classes", status: "Running", detail: "A full fourth-year load. QPA 3.78." },
-  { name: "Competitions", status: "Running", detail: "About twenty in 2026. Latest: 3rd of almost 400, built in 24 hours." },
+  { name: "Competitions", status: "Running", detail: "About twenty in 2026. Latest: 1st place at SKY Innovation Spark with Argus AI." },
   { name: "True Alpha internship", status: "Done", detail: "Led five interns at True Corporation. We won." },
 ];
 
@@ -72,7 +72,7 @@ export type Principle = {
 export const principles: Principle[] = [
   {
     title: "Find the real problem first",
-    body: "My favourite part. Argus started as an in-cabin translation idea until I noticed the brief was about airports, and translation is an airline's problem. The research sprint I'm running at Sonar is called Finding the Real Problem, for a reason.",
+    body: "My favourite part. Argus started as an in-cabin translation idea until I noticed the brief was about airports, and translation is an airline's problem. Argus went on to win SKY Innovation Spark 2026. The research sprint I ran at Sonar was called Finding the Real Problem, for a reason.",
     seenIn: [
       { label: "Argus AI", href: "#argus" },
       { label: "Sonar AI", href: "#sonar" },
@@ -138,6 +138,8 @@ export type CaseStudy = {
   stack?: string;
   links: { label: string; href: string }[];
   privateNote?: string;
+  // A red-pen mark next to the project name, for competition wins.
+  award?: string;
   aside: string;
   visualCaption: string;
 };
@@ -171,7 +173,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       "In March 2025, before we were a company, I wrote the team's first five-year NPV model. It made the case for selling to businesses first.",
       "Before we picked a voice engine I benchmarked more than ten Thai text-to-speech models on real audiobook passages, then costed Gemini's voices against running our own.",
-      "This October I'm running a three-week user research sprint to decide what the app fixes next. The decision rules went in writing before the first session, so the data can't flatter us.",
+      "In October I ran a three-week user research sprint to decide what the app fixes next. The decision rules went in writing before the first session, so the data couldn't flatter us.",
     ],
     myPart:
       "I've been on Sonar since the student proposal in September 2024. Before the company existed I built its first website, scouted voice models and wrote to Perkins School for the Blind, who said they'd be delighted to work with us. Since we incorporated I've run finance, and I built the ERP system the company runs on.",
@@ -229,11 +231,11 @@ export const caseStudies: CaseStudy[] = [
     id: "argus",
     name: "Argus AI",
     color: { light: "#a86b00", dark: "#f2b544" },
-    summary: "Turns airport CCTV into a short list of incidents worth a guard's attention.",
+    summary: "Turns airport CCTV into a short list of incidents worth a guard's attention. It won SKY Innovation Spark 2026.",
     card: [
       { term: "My job", detail: "System architect; my idea" },
       { term: "When", detail: "Sep to Oct 2026" },
-      { term: "Status", detail: "Results due end of Oct" },
+      { term: "Result", detail: "1st place, SKY Innovation Spark 2026" },
     ],
     context: [
       { term: "Team", detail: "3 people" },
@@ -257,9 +259,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     myPart:
       "The problem, the idea and the architecture were mine. I also directed the pitch deck, its Thai version and the video. Tuey built the prototype from that design.",
-    outcome: "Submitted in September, prototype built over the next two weeks, reviewed with a SKY mentor in October.",
+    outcome: "Submitted in September, prototype built over the next two weeks, reviewed with a SKY mentor in October, then 1st place at SKY Innovation Spark 2026.",
     stack: "Python, YOLOv8, ByteTrack, FastAPI, WebSocket dashboard",
     links: [],
+    award: "1st place",
     aside: "Named after the giant with a hundred eyes. Ours has fewer, but it never blinks.",
     visualCaption: "Concept frame from the pitch: an unattended bag, traced back to its owner.",
   },
@@ -338,6 +341,7 @@ export const caseStudies: CaseStudy[] = [
       "We won True Alpha 2026, presenting the business case and a working prototype to True's leadership. The model shows a 61–66% gross margin per cart and a nine-month payback on the hardware.",
     stack: "FastAPI, ChromaDB hybrid search, PyThaiNLP, Llama 4 Scout vision, React (prototype built by First and Palm)",
     links: [],
+    award: "Winners",
     aside: "Sixty months of spreadsheet for one shopping cart. Worth it.",
     visualCaption: "A sample of the cart's screen. Products and prices are made up.",
   },
@@ -457,7 +461,7 @@ export const changelog: Release[] = [
     notes: [
       "Own the budget and accounting, and build the financial models.",
       "Built Cadence, the ERP system the company runs on, from scratch.",
-      "Running a three-week user research sprint on what the app fixes next.",
+      "Ran a three-week user research sprint on what the app fixes next.",
     ],
   },
   {

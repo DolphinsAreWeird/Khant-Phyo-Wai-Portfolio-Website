@@ -5,12 +5,9 @@ import styles from "./KnownIssues.module.css";
 
 const shown = 3;
 
-function Row({ issue, n }: { issue: Issue; n: number }) {
+function Row({ issue }: { issue: Issue }) {
   return (
     <li className={`${styles.issue} ${issue.extra === "dolphin" ? styles.dolphinRow : ""}`} tabIndex={issue.extra === "dolphin" ? 0 : undefined}>
-      <p className={styles.id} aria-hidden="true">
-        #{String(n).padStart(2, "0")}
-      </p>
       <div className={styles.text}>
         <h3 className={styles.title}>{issue.title}</h3>
         <p className={styles.body}>{issue.body}</p>
@@ -48,8 +45,8 @@ export function KnownIssues() {
         </h2>
         <p className="section-intro">Disclosed for transparency. None of them are getting fixed.</p>
         <ul className={styles.list}>
-          {knownIssues.slice(0, shown).map((issue, i) => (
-            <Row key={issue.title} issue={issue} n={i + 1} />
+          {knownIssues.slice(0, shown).map((issue) => (
+            <Row key={issue.title} issue={issue} />
           ))}
         </ul>
         <details className={styles.more}>
@@ -59,8 +56,8 @@ export function KnownIssues() {
             <Chevron />
           </summary>
           <ul className={styles.list}>
-            {rest.map((issue, i) => (
-              <Row key={issue.title} issue={issue} n={i + shown + 1} />
+            {rest.map((issue) => (
+              <Row key={issue.title} issue={issue} />
             ))}
           </ul>
         </details>

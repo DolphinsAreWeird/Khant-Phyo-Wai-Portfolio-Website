@@ -33,7 +33,7 @@
   height: 34px;
   border: 2px solid var(--cobalt);
   color: var(--cobalt);
-  font-stretch: 75%;
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.05rem;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -45,10 +45,10 @@
 }
 
 .title {
-  font-stretch: 70%;
-  font-weight: 750;
-  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
-  line-height: 1.05;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.15;
   letter-spacing: -0.005em;
   transition: color 0.15s ease;
 }

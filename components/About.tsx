@@ -30,16 +30,6 @@ export function About() {
             The goal: be a multi-millionaire before I turn 35. I work day and night to get there,
             which explains the list above.
           </p>
-          <figure className={styles.portrait}>
-            <img
-              src="/images/me/portrait-museum.webp"
-              alt="Khant smiling in a white spiral gallery, wearing a corduroy shirt"
-              width={820}
-              height={1092}
-              loading="lazy"
-            />
-            <figcaption>Fig. 1. The interface, in person.</figcaption>
-          </figure>
           <dl className={styles.facts}>
             {facts.map((fact) => (
               <div key={fact.term} className={styles.fact}>

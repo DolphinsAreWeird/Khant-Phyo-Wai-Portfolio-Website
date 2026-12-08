@@ -5,23 +5,16 @@
 
 .issue {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) 15rem;
+  grid-template-columns: minmax(0, 1fr) 15rem;
   gap: 24px;
   align-items: baseline;
   padding: 20px 0;
   border-bottom: 1px solid var(--hair);
 }
 
-.id {
-  font-stretch: 75%;
-  font-weight: 600;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
 .title {
-  font-stretch: 87%;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.2rem;
   line-height: 1.3;
 }
@@ -35,9 +28,8 @@
 .status {
   justify-self: start;
   font-family: var(--font-hand);
-  font-variation-settings: "INFM" 70, "BNCE" 25;
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 400;
+  font-size: 1.45rem;
   line-height: 1.3;
   color: var(--marker);
   white-space: nowrap;
@@ -111,7 +103,7 @@
   display: flex;
   gap: 2px;
   font-family: var(--font-hand);
-  font-weight: 700;
+  font-weight: 400;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }

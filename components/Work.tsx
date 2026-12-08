@@ -14,8 +14,13 @@ function Project({ study }: { study: CaseStudy }) {
       <div className={styles.top}>
         <div className={styles.text}>
           <h3 id={headingId} className={styles.name}>
-            <span className={styles.swatch} aria-hidden="true" />
             {study.name}
+            {/* The card's Result line says the same thing for screen readers. */}
+            {study.award && (
+              <span className={styles.award} aria-hidden="true">
+                {study.award}
+              </span>
+            )}
           </h3>
           <p className={styles.summary}>{study.summary}</p>
           <dl className={styles.facts}>

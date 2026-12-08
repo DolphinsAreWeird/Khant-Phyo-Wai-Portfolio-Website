@@ -54,10 +54,9 @@
 }
 
 .version {
-  font-stretch: 75%;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.85;
   text-align: right;
 }
 
@@ -66,10 +65,10 @@
 }
 
 .title {
-  font-stretch: 75%;
-  font-weight: 750;
-  font-size: 1.4rem;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.25;
   transition: color 0.15s ease;
 }
 
@@ -90,7 +89,7 @@
   border: 1.5px solid var(--marker);
   border-radius: 99px;
   font-family: var(--font-hand);
-  font-size: 0.85rem;
+  font-size: 1.232rem;
   color: var(--marker);
   transform: rotate(-3deg);
 }

@@ -3,54 +3,29 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // The preview card LinkedIn, Slack and iMessage show when the link is shared.
-// Rendered once at build time to out/og.png.
+// Rendered once at build time to out/og.png. It repeats the hero: the name,
+// then the opening line with Khant's red-pen correction.
 export const dynamic = "force-static";
 
 const ink = "#18202e";
-const paper = "#eef1ef";
-const cobalt = "#2343e0";
+const ink2 = "#4a5466";
+const paper = "#fafaf7";
+const marker = "#d0241a";
 
-const fontFile = (weight: number) =>
-  readFile(
-    join(
-      process.cwd(),
-      `node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-${weight}-normal.woff`,
-    ),
-  );
+// Satori lays out each span as a box, so the line is split into words to
+// let it wrap like running text.
+const rest = "worth solving, work out the tech and the money behind the fix, then get a team to build it.".split(" ");
 
-function Box({ label, filled = false, dashed = false }: { label: string; filled?: boolean; dashed?: boolean }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0 28px",
-        height: 66,
-        whiteSpace: "nowrap",
-        border: `3px ${dashed ? "dashed" : "solid"} ${ink}`,
-        background: filled ? ink : dashed ? "transparent" : "#f8f9f7",
-        color: filled ? paper : ink,
-        fontSize: 28,
-        fontWeight: 700,
-      }}
-    >
-      {label}
-    </div>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="72" height="24" viewBox="0 0 72 24">
-      <path d="M0 12 H58" stroke={cobalt} strokeWidth="4" />
-      <path d="M56 3 L70 12 L56 21 Z" fill={cobalt} />
-    </svg>
-  );
-}
+const font = (pkg: string, file: string) =>
+  readFile(join(process.cwd(), `node_modules/@fontsource/${pkg}/files/${file}`));
 
 export async function GET() {
-  const [regular, bold] = await Promise.all([fontFile(400), fontFile(700)]);
+  const [besley600, besley800, archivo, pen] = await Promise.all([
+    font("besley", "besley-latin-600-normal.woff"),
+    font("besley", "besley-latin-800-normal.woff"),
+    font("archivo", "archivo-latin-500-normal.woff"),
+    font("nanum-pen-script", "nanum-pen-script-latin-400-normal.woff"),
+  ]);
 
   return new ImageResponse(
     (
@@ -61,27 +36,88 @@ export async function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "70px 80px",
+          padding: "64px 80px 56px",
           background: paper,
           color: ink,
-          fontFamily: "Archivo Narrow",
+          fontFamily: "Besley",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 128, fontWeight: 700, letterSpacing: -2, lineHeight: 1 }}>
+          <div style={{ fontSize: 108, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>
             Khant Phyo Wai
           </div>
-          <div style={{ marginTop: 26, fontSize: 40, maxWidth: 960, lineHeight: 1.22 }}>
-            I find the problem worth solving and work out the tech and the money behind the fix.
-            Then I get a team to build it.
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "baseline",
+              marginTop: 84,
+              maxWidth: 1000,
+              fontSize: 46,
+              fontWeight: 600,
+              lineHeight: 1.3,
+            }}
+          >
+            <span style={{ marginRight: 12 }}>I find the</span>
+            <span style={{ display: "flex", position: "relative", marginRight: 12, color: ink2 }}>
+              solution
+              <span
+                style={{
+                  position: "absolute",
+                  left: -10,
+                  right: -10,
+                  top: 30,
+                  height: 5,
+                  borderRadius: 4,
+                  background: marker,
+                  transform: "rotate(-3deg)",
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: 22,
+                  top: -54,
+                  fontFamily: "Nanum Pen Script",
+                  fontWeight: 400,
+                  fontSize: 64,
+                  lineHeight: 1,
+                  color: marker,
+                  transform: "rotate(-4deg)",
+                }}
+              >
+                problem
+              </span>
+            </span>
+            {rest.map((word, i) => (
+              <span key={i} style={{ marginRight: 12 }}>
+                {word}
+              </span>
+            ))}
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Box label="A messy problem" dashed />
-          <Arrow />
-          <Box label="KP" filled />
-          <Arrow />
-          <Box label="Something that works" />
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            fontFamily: "Archivo",
+            fontSize: 26,
+            whiteSpace: "nowrap",
+            color: ink2,
+          }}
+        >
+          <span>Co-founder and CFO, Sonar AI</span>
+          <span
+            style={{
+              fontFamily: "Nanum Pen Script",
+              fontSize: 44,
+              color: marker,
+              transform: "rotate(-2deg)",
+            }}
+          >
+            1st at SKY Innovation Spark 2026
+          </span>
         </div>
       </div>
     ),
@@ -89,8 +125,10 @@ export async function GET() {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Archivo Narrow", data: regular, weight: 400, style: "normal" },
-        { name: "Archivo Narrow", data: bold, weight: 700, style: "normal" },
+        { name: "Besley", data: besley600, weight: 600, style: "normal" },
+        { name: "Besley", data: besley800, weight: 800, style: "normal" },
+        { name: "Archivo", data: archivo, weight: 500, style: "normal" },
+        { name: "Nanum Pen Script", data: pen, weight: 400, style: "normal" },
       ],
     },
   );

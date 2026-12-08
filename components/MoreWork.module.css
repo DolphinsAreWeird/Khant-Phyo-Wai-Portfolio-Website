@@ -28,10 +28,10 @@
 }
 
 .hlName {
-  font-stretch: 75%;
-  font-weight: 750;
-  font-size: 1.5rem;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.15;
 }
 
 .hlVisual {
@@ -150,9 +150,9 @@
   align-items: center;
   gap: 12px;
   padding: 18px 0;
-  font-stretch: 75%;
-  font-weight: 750;
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .allSummary:hover {

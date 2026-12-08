@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Noto_Sans_Myanmar, Shantell_Sans } from "next/font/google";
+import { Archivo, Besley, Nanum_Pen_Script, Noto_Sans_Myanmar } from "next/font/google";
 import { profile } from "@/content/site";
 import "./globals.css";
 
@@ -10,10 +10,18 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const shantell = Shantell_Sans({
+// Headings: a Clarendon, the face of ledgers and printed notices.
+const besley = Besley({
   subsets: ["latin"],
-  axes: ["INFM", "BNCE"],
-  variable: "--font-shantell",
+  variable: "--font-besley",
+  display: "swap",
+});
+
+// Khant's red pen: corrections, margin comments and verdicts.
+const pen = Nanum_Pen_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pen",
   display: "swap",
 });
 
@@ -63,7 +71,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1ef" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
     { media: "(prefers-color-scheme: dark)", color: "#10151d" },
   ],
 };
@@ -90,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // before React hydrates.
     <html
       lang="en"
-      className={`${archivo.variable} ${shantell.variable} ${myanmar.variable}`}
+      className={`${archivo.variable} ${besley.variable} ${pen.variable} ${myanmar.variable}`}
       suppressHydrationWarning
     >
       <head>

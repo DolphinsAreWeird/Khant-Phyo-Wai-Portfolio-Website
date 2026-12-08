@@ -5,18 +5,23 @@
   padding-block: clamp(80px, 14vw, 160px);
 }
 
+/* Circled in red pen, like a mistake on a printed draft. */
 .code {
-  padding: 6px 14px;
-  border: 2px dashed var(--ink);
-  font-stretch: 75%;
-  font-weight: 700;
+  padding: 0 0.5em 0.06em;
+  border: 2px solid currentColor;
+  border-radius: 52% 48% 55% 45% / 58% 50% 50% 42%;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--marker);
+  transform: rotate(-5deg);
 }
 
 .title {
-  font-stretch: 62%;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
   max-width: 14ch;
 }
 

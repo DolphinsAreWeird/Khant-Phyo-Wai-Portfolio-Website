@@ -1,36 +1,114 @@
 .hero {
-  padding-block: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 48px);
+  padding-block: clamp(40px, 6vw, 80px) clamp(24px, 4vw, 48px);
 }
 
 .name {
-  font-stretch: 62%;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(4.5rem, 13.4vw, 11.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.015em;
-  margin-left: -0.04em;
+  font-size: clamp(3.25rem, 9.4vw, 8.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-left: -0.03em;
+  text-wrap: balance;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-  margin-top: clamp(32px, 4vw, 56px);
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+  margin-top: clamp(28px, 3.5vw, 48px);
 }
 
+.photo img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.copy {
+  max-width: 760px;
+}
+
+/* Room above the first line for the pen's correction. */
 .lede {
-  font-stretch: 87%;
+  padding-top: 0.75em;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.18;
-  letter-spacing: -0.005em;
-  max-width: 20ch;
+  font-size: clamp(1.625rem, 2.9vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.edit {
+  position: relative;
+  display: inline-block;
+}
+
+.struck {
+  position: relative;
+  color: var(--ink-2);
+}
+
+.struck::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 54%;
+  height: 0.09em;
+  border-radius: 1em;
+  background: var(--marker);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.insert {
+  position: absolute;
+  left: 50%;
+  bottom: 74%;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--marker);
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+/* The one moment of motion on load: the pen strikes, then writes. */
+@media (prefers-reduced-motion: no-preference) {
+  .struck::after {
+    animation: strike 0.45s 0.5s cubic-bezier(0.6, 0, 0.3, 1) both;
+  }
+
+  .insert {
+    animation: pen-in 0.6s 1s steps(9) both;
+  }
+}
+
+@keyframes strike {
+  from {
+    transform: rotate(-3deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-3deg) scaleX(1);
+  }
+}
+
+@keyframes pen-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .sub {
-  margin-top: 20px;
-  max-width: 40ch;
+  margin-top: 22px;
+  max-width: 46ch;
   color: var(--ink-2);
 }
 
@@ -38,34 +116,44 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
-.diagram {
-  min-width: 0;
+.latest {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--marker);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
 }
 
-@media (max-width: 1024px) {
+.latest:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  }
+}
+
+/* On phones the correction comes first and the portrait follows it. */
+@media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
   }
 
-  .diagram {
-    max-width: 720px;
-    margin-top: 8px;
-  }
-}
-
-@media (max-width: 640px) {
-  .name span {
-    display: block;
+  .copy {
+    order: -1;
   }
 
-  .name {
-    font-size: clamp(4.5rem, 24vw, 7rem);
-  }
-
-  .diagram {
-    margin-top: 16px;
+  .photo {
+    max-width: 220px;
   }
 }

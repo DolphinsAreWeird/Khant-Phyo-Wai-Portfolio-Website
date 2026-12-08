@@ -1,21 +1,23 @@
-/* Design tokens. The page is a sheet of drafting paper: navy ink for text and
-   structure, cobalt for anything that connects or flows, red marker for
-   Khant's own side comments. Each project adds its own colour (--proj). */
+/* Design tokens. The page is Khant's plan, printed in navy ink and then
+   argued with in red pen: corrections, margin comments and verdicts. Cobalt
+   is kept for diagrams, where things connect or flow. Each project adds its
+   own colour (--proj). */
 :root {
-  --paper: #eef1ef;
-  --paper-raised: #f8f9f7;
+  --paper: #fafaf7;
+  --paper-raised: #ffffff;
   --ink: #18202e;
   --ink-2: #4a5466;
   --hair: rgba(24, 32, 46, 0.2);
   --grid: rgba(24, 32, 46, 0.14);
   --cobalt: #2343e0;
   --cobalt-wash: #dfe5ff;
-  --marker: #cf3328;
-  --on-ink: #eef1ef;
+  --marker: #d0241a;
+  --on-ink: #fafaf7;
   --device: #18202e;
 
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-hand: var(--font-shantell), "Comic Sans MS", cursive;
+  --font-display: var(--font-besley), "Clarendon", Georgia, serif;
+  --font-hand: var(--font-pen), "Bradley Hand", cursive;
 
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 48px);
@@ -92,8 +94,6 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: radial-gradient(var(--grid) 1px, transparent 1.3px);
-  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.125rem;
@@ -165,12 +165,13 @@ a:hover {
 }
 
 .section-title {
-  font-stretch: 62%;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3rem, 7vw, 5.75rem);
-  line-height: 0.88;
-  letter-spacing: -0.01em;
-  max-width: 14ch;
+  font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+  text-wrap: balance;
 }
 
 .section-intro {
@@ -190,12 +191,10 @@ a:hover {
   display: block;
   margin: 14px 0 22px;
   font-family: var(--font-hand);
-  font-variation-settings: "INFM" 70, "BNCE" 25;
-  font-weight: 500;
-  font-size: 1.0625rem;
-  line-height: 1.35;
+  font-size: 1.6rem;
+  line-height: 1.02;
   color: var(--marker);
-  transform: rotate(-1.4deg);
+  transform: rotate(-1deg);
   transform-origin: left top;
 }
 
