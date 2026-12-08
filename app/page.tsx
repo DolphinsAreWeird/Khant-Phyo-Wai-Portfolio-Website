@@ -1,13 +1,13 @@
 import { About } from "@/components/About";
-import { CurrentlyRunning } from "@/components/CurrentlyRunning";
 import { Approach } from "@/components/Approach";
-import { Changelog } from "@/components/Changelog";
 import { Contact } from "@/components/Contact";
+import { FairWarning } from "@/components/FairWarning";
 import { Hero } from "@/components/Hero";
-import { KnownIssues } from "@/components/KnownIssues";
 import { MoreWork } from "@/components/MoreWork";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ThisSemester } from "@/components/ThisSemester";
+import { Timeline } from "@/components/Timeline";
 import { Work } from "@/components/Work";
 
 export default function Home() {
@@ -19,13 +19,13 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <CurrentlyRunning />
+        <ThisSemester />
         <About />
         <Work />
         <Approach />
         <MoreWork />
-        <Changelog />
-        <KnownIssues />
+        <Timeline />
+        <FairWarning />
         <Contact />
       </main>
       <SiteFooter />

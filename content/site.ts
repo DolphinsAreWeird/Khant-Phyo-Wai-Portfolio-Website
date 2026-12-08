@@ -49,7 +49,8 @@ export const facts: Fact[] = [
   { term: "Languages", detail: "Burmese, English (IELTS 8.0), some Thai and Mandarin" },
 ];
 
-// What Khant is carrying this semester, shown as a process list.
+// What Khant is working on this semester, printed as a checklist; the
+// finished item is ticked off in red pen.
 export type Process = { name: string; status: "Running" | "Done"; detail: string };
 
 export const running: Process[] = [
@@ -433,8 +434,9 @@ export const allProjects: MiniProject[] = [
   },
 ];
 
-export type Release = {
-  version: string;
+// Newest first. year is printed in the margin, once per year.
+export type Milestone = {
+  year: string;
   title: string;
   org: string;
   when: string;
@@ -442,9 +444,9 @@ export type Release = {
   photo?: { src: string; alt: string; width: number; height: number };
 };
 
-export const changelog: Release[] = [
+export const milestones: Milestone[] = [
   {
-    version: "2026.06",
+    year: "2026",
     title: "Intern and team lead",
     org: "True Corporation",
     when: "Jun to Jul 2026",
@@ -454,7 +456,7 @@ export const changelog: Release[] = [
     ],
   },
   {
-    version: "2025.10",
+    year: "2025",
     title: "Co-founder, director and CFO",
     org: "Sonar AI",
     when: "On the team since 2024",
@@ -465,14 +467,14 @@ export const changelog: Release[] = [
     ],
   },
   {
-    version: "2025.05",
+    year: "2025",
     title: "NOC engineer intern",
     org: "Agoda",
     when: "May to Aug 2025",
     notes: ["Prototyped an LLM pipeline that drafts and checks incident reports."],
   },
   {
-    version: "2024.04",
+    year: "2024",
     title: "Project manager",
     org: "LAB404 Innovation Lab, CMKL",
     when: "2024 to now",
@@ -483,7 +485,7 @@ export const changelog: Release[] = [
     ],
   },
   {
-    version: "2023.08",
+    year: "2023",
     title: "Moved to Bangkok",
     org: "CMKL University",
     when: "2023",
@@ -493,18 +495,18 @@ export const changelog: Release[] = [
     ],
   },
   {
-    version: "2021.09",
+    year: "2021",
     title: "Assistant English teacher",
     org: "Teacher Su, Yangon",
     when: "2021 to 2023",
     notes: ["Taught English online through COVID, from young learners up to IELTS."],
   },
   {
-    version: "2018",
+    year: "2018",
     title: "Electrical power engineering student",
     org: "Yangon Technological University",
     when: "From 2018",
-    notes: ["Where the engineering started. Hard hat optional, grin mandatory."],
+    notes: ["Where the engineering started."],
     photo: {
       src: "/images/me/ytu-hard-hat.webp",
       alt: "Khant in a white hard hat at a classroom desk in Yangon, grinning",
@@ -513,8 +515,8 @@ export const changelog: Release[] = [
     },
   },
   {
-    version: "1.0-beta",
-    title: "Early build",
+    year: "Earlier",
+    title: "Before all this",
     org: "Yangon",
     when: "Around 16",
     notes: ["Same smile, fewer projects."],
@@ -527,43 +529,37 @@ export const changelog: Release[] = [
   },
 ];
 
-export type Issue = { title: string; status: string; body: string; extra?: "dolphin" | "photo" };
+// Quirks, in Khant's own words.
+export type Quirk = { title: string; body: string; extra?: "dolphin" | "photo" };
 
-export const knownIssues: Issue[] = [
+export const quirks: Quirk[] = [
   {
-    title: "Runs on ENTP firmware: argues with every plan, including his own",
-    status: "Working as intended",
+    title: "I'm an ENTP, so I argue with every plan, including my own.",
     body: "That's how I find the hole before a client or a judge does.",
   },
   {
-    title: "Hands the pitch to a teammate",
-    status: "By design",
+    title: "I hand the pitch to a teammate.",
     body: "I'd rather design the thing and build the deck. Whoever enjoys the stage gets the stage.",
   },
   {
-    title: "Falls asleep at scenic viewpoints",
-    status: "Can't reproduce on demand",
+    title: "I fall asleep at scenic viewpoints.",
     body: "Evidence attached.",
     extra: "photo",
   },
   {
-    title: "Says yes to more than one calendar should hold",
-    status: "Handled",
-    body: "See the list near the top of the page. Everything on it is on track.",
+    title: "I say yes to more than one calendar should hold.",
+    body: "See the list near the top of the page. All of it is on track.",
   },
   {
-    title: "Builds a tool whenever one doesn't exist",
-    status: "Won't fix",
+    title: "I build a tool whenever one doesn't exist.",
     body: "Couldn't type Burmese on my Mac, so I built an input method. Printing was clumsy, so I built a print manager.",
   },
   {
-    title: "Writes a lot of code with AI agents",
-    status: "By design",
-    body: "Then reviews it like it owes me money.",
+    title: "I write a lot of code with AI agents.",
+    body: "Then I review it like it owes me money.",
   },
   {
-    title: "GitHub username is DolphinsAreWeird",
-    status: "Won't fix",
+    title: "My GitHub username is DolphinsAreWeird.",
     body: "They are, though. Hover here.",
     extra: "dolphin",
   },

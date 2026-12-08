@@ -1,0 +1,80 @@
+/* A plain timeline: the year in the margin, then what happened. */
+.list {
+  margin-top: clamp(36px, 5vw, 56px);
+  max-width: calc(var(--main) + 7rem + 190px);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, var(--main)) auto;
+  gap: 0 clamp(20px, 3vw, 40px);
+  align-items: start;
+  padding-block: 14px;
+}
+
+/* A rule only where a new year starts. */
+.newYear {
+  margin-top: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.list > .newYear:first-child {
+  margin-top: 0;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  font-variant-numeric: lining-nums;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.org {
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.when {
+  margin-left: 10px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.note {
+  margin-top: 8px;
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.photo {
+  width: 150px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .entry {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .photo {
+    grid-column: 2;
+    width: 130px;
+    margin-top: 12px;
+  }
+
+  .when {
+    display: block;
+    margin-left: 0;
+  }
+}

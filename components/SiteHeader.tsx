@@ -7,7 +7,7 @@ const nav = [
   { href: "#now", label: "Now" },
   { href: "#work", label: "Work" },
   { href: "#approach", label: "How I work" },
-  { href: "#changelog", label: "Changelog" },
+  { href: "#so-far", label: "So far" },
 ];
 
 export function SiteHeader() {
