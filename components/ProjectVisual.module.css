@@ -2,7 +2,6 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 6px;
   background: var(--proj-wash);
   isolation: isolate;
 }

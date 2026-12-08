@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({ email, className = "button" }: { email: string; className?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -17,7 +17,7 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <button type="button" className="button" onClick={copy} aria-live="polite">
+    <button type="button" className={className} onClick={copy} aria-live="polite">
       {copied ? "Copied" : "Copy address"}
     </button>
   );

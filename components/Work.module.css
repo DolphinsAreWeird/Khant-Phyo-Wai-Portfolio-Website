@@ -1,14 +1,20 @@
 .project {
-  margin-top: clamp(48px, 6vw, 80px);
-  padding-top: 28px;
-  border-top: 6px solid var(--proj);
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--hair);
 }
 
+/* Name and summary at the top of the text column, the plain facts at the
+   bottom, level with the picture's caption. */
 .top {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(28px, 4vw, 56px);
-  align-items: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
 }
 
 .name {
@@ -47,63 +53,51 @@
   max-width: 30ch;
 }
 
+.problem {
+  margin-top: 16px;
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 .facts {
-  display: grid;
-  gap: 10px;
-  margin-top: 22px;
+  margin-top: auto;
+  padding-top: 22px;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
-.facts > div {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--hair);
-}
-
-.facts dt,
 .context dt {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-2);
 }
 
-.facts dd {
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
 .visual figcaption {
   margin-top: 10px;
-  font-size: 0.85rem;
-  font-style: italic;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 
-/* The button that opens the decision record. */
+/* Opens the decision record: a plain link, underlined in the project's colour. */
 .record {
-  margin-top: 26px;
+  margin-top: 18px;
 }
 
 .opener {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 46px;
-  padding: 0 18px;
-  border: 2px solid var(--proj);
-  color: var(--ink);
-  font-weight: 650;
-  font-size: 1rem;
-  transition: background-color 0.2s ease;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--proj);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
-.opener:hover,
-.record[open] .opener {
-  background: var(--proj-wash);
-}
-
-.opener .chevron {
+.opener:hover {
   color: var(--proj);
 }
 
@@ -149,13 +143,12 @@
 }
 
 .flow {
-  margin: 34px 0;
+  margin: 0 0 34px;
 }
 
 .flow figcaption {
   margin-bottom: 14px;
   font-size: 0.875rem;
-  font-style: italic;
   color: var(--ink-2);
 }
 
@@ -199,5 +192,10 @@
 @media (max-width: 900px) {
   .top {
     grid-template-columns: 1fr;
+  }
+
+  .facts {
+    margin-top: 0;
+    padding-top: 14px;
   }
 }

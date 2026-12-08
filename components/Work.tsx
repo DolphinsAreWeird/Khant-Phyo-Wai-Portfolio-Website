@@ -1,5 +1,4 @@
 import { caseStudies, type CaseStudy } from "@/content/site";
-import { Chevron } from "./Chevron";
 import { Pipeline } from "./Pipeline";
 import { ProjectVisual } from "./ProjectVisual";
 import { SideNote } from "./SideNote";
@@ -23,14 +22,9 @@ function Project({ study }: { study: CaseStudy }) {
             )}
           </h3>
           <p className={styles.summary}>{study.summary}</p>
-          <dl className={styles.facts}>
-            {study.card.map((f) => (
-              <div key={f.term}>
-                <dt>{f.term}</dt>
-                <dd>{f.detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className={styles.problem}>{study.problem}</p>
+          {/* Role, dates and status, read as one plain line. */}
+          <p className={styles.facts}>{study.card.map((f) => `${f.detail}.`).join(" ")}</p>
         </div>
         <figure className={styles.visual}>
           <ProjectVisual id={study.id} />
@@ -40,19 +34,10 @@ function Project({ study }: { study: CaseStudy }) {
 
       <details className={styles.record}>
         <summary className={styles.opener}>
-          <span className="when-closed">Open the decision record</span>
+          <span className="when-closed">Read the decision record</span>
           <span className="when-open">Close the decision record</span>
-          <Chevron />
         </summary>
         <div className={styles.recordBody}>
-          <div className={`with-notes ${styles.prose}`}>
-            <h4>The problem</h4>
-            <p>
-              <SideNote>{study.aside}</SideNote>
-              {study.problem}
-            </p>
-          </div>
-
           <figure className={styles.flow}>
             <figcaption>{study.pipelineTitle}</figcaption>
             <Pipeline stages={study.pipeline} label={`${study.name}: ${study.pipelineTitle}`} />
@@ -66,7 +51,10 @@ function Project({ study }: { study: CaseStudy }) {
               ))}
             </ul>
             <h4>My part</h4>
-            <p>{study.myPart}</p>
+            <p>
+              <SideNote>{study.aside}</SideNote>
+              {study.myPart}
+            </p>
             <h4>Outcome</h4>
             <p>{study.outcome}</p>
             <dl className={styles.context}>
