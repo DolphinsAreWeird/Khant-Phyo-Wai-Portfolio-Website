@@ -104,7 +104,7 @@ export const principles: Principle[] = [
     title: "Get it shipped",
     body: "Deadlines are the one thing I don't argue with. Four of us built Icarus in 24 hours and placed 3rd out of almost 400 people. This semester I'm carrying six things at once and none of them has slipped.",
     seenIn: [
-      { label: "Currently running", href: "#now" },
+      { label: "This semester", href: "#now" },
       { label: "Icarus", href: "#more" },
     ],
   },
